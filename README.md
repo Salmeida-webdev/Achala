@@ -25,7 +25,7 @@ Na área do cliente, use um código de reserva e o e-mail fictício associado a 
 
 - **Aplicação:** Next.js App Router, React e TypeScript.
 - **Hospedagem:** Netlify, com renderização e rotas de API suportadas pelo adaptador OpenNext automático.
-- **Dados:** Cloudflare D1 `achala-prod`.
+- **Dados:** Cloudflare D1, configurado na conta de infraestrutura do projeto.
 - **Acesso ao banco:** Worker `achala-db-api`, que mantém o D1 fora do navegador e só aceita chamadas autenticadas de servidor.
 - **Segurança:** sessão de equipe assinada por token aleatório, cookie `HttpOnly`, `SameSite=Lax`, expiração em 30 dias e CSP por nonce para bloquear scripts inline não autorizados, inclusive o selo injetado pela Netlify.
 
@@ -39,7 +39,7 @@ Variáveis obrigatórias do servidor:
 
 | Variável | Descrição |
 | --- | --- |
-| `ACHALA_DB_API_URL` | URL base do Worker, por exemplo `https://achala-db-api.adentra-demo.workers.dev` |
+| `ACHALA_DB_API_URL` | URL base do Worker no formato `https://<worker>.<subdominio>.workers.dev` |
 | `ACHALA_DB_API_SECRET` | Mesmo valor do segredo Cloudflare `NETLIFY_API_SECRET` |
 
 Nunca adicione o segredo real ao GitHub, ao navegador ou a variáveis iniciadas com `NEXT_PUBLIC_`.
@@ -55,4 +55,4 @@ O deploy Next.js é configurado em `netlify.toml`. A política de conteúdo por 
 
 ## Banco e Worker Cloudflare
 
-O Worker e a associação ao D1 estão documentados em `cloudflare/achala-db-api/`. O repositório contém somente o código e os identificadores de configuração; nunca armazene os valores dos segredos nessa pasta.
+O Worker e a associação ao D1 estão documentados em `cloudflare/achala-db-api/`. O arquivo Wrangler usa marcadores no lugar dos identificadores da conta; substitua-os pelos valores da sua própria infraestrutura antes de publicar o Worker.
